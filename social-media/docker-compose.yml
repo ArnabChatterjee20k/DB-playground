@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: db-lab-postgres
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: social
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+      - ./init/postgres:/docker-entrypoint-initdb.d
